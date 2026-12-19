@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23090c12'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23d43a44'/%3E%3C/svg%3E"
+    />
+    <title>Web Doom</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" width="320" height="200" aria-label="Game view"></canvas>
+      <div id="hurt-flash" aria-hidden="true"></div>
+      <p id="pointer-hint" class="pointer-hint hidden" role="status">Mouse capture unavailable. Move the mouse over the view or turn with Q / C. Click to retry capture.</p>
+
+      <div id="hud" class="hud" role="status" aria-label="Status bar">
+        <div class="hud-stat">
+          <span class="hud-label">Health</span>
+          <span id="hud-health" class="hud-value">100</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Weapon</span>
+          <span id="hud-weapon" class="hud-value">Pistol</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">Ammo</span>
+          <span id="hud-ammo" class="hud-value">40</span>
+        </div>
+      </div>
+
+      <section id="title-screen" class="screen">
+        <p class="eyebrow">Tech-base incident // sector 01</p>
+        <h1>Web Doom</h1>
+        <p class="tagline">The grid is dark. The walls are solid. Get to the exit.</p>
+        <div class="menu">
+          <button id="start-button" type="button" disabled>Loading…</button>
+          <button id="controls-button" type="button">Controls</button>
+        </div>
+        <fieldset class="settings">
+          <legend>Settings</legend>
+          <label for="title-sensitivity">Mouse sensitivity <output id="title-sensitivity-value" for="title-sensitivity">1.00×</output></label>
+          <input id="title-sensitivity" type="range" min="0.25" max="3" step="0.05" value="1" />
+          <label for="title-volume">Master volume <output id="title-volume-value" for="title-volume">100%</output></label>
+          <input id="title-volume" type="range" min="0" max="1" step="0.01" value="1" />
+        </fieldset>
+        <p id="run-error" class="error hidden" role="alert"></p>
+        <button id="retry-assets-button" class="hidden" type="button">Retry loading</button>
+        <p class="fine-print">Original retro shooter. No downloads. No mercy.</p>
+      </section>
+
+      <section id="controls-screen" class="screen hidden">
+        <h2>Controls</h2>
+        <dl class="controls-list">
+          <div><dt>Move</dt><dd>W / S or Up / Down</dd></div>
+          <div><dt>Strafe</dt><dd>A / D or Left / Right</dd></div>
+          <div><dt>Turn</dt><dd>Mouse or Q / C</dd></div>
+          <div><dt>Run</dt><dd>Shift</dd></div>
+          <div><dt>Fire</dt><dd>Left mouse (hold to repeat)</dd></div>
+          <div><dt>Weapons</dt><dd>1 Fist / 2 Pistol / 3 Shotgun</dd></div>
+          <div><dt>Use</dt><dd>E</dd></div>
+          <div><dt>Pause</dt><dd>Esc</dd></div>
+        </dl>
+        <button id="controls-back-button" type="button">Back</button>
+      </section>
+
+      <section id="pause-screen" class="screen overlay hidden">
+        <h2>Paused</h2>
+        <div class="menu">
+          <button id="resume-button" type="button">Resume</button>
+          <button id="restart-button" type="button">Restart</button>
+          <button id="title-button" type="button">Title</button>
+        </div>
+        <fieldset class="settings">
+          <legend>Settings</legend>
+          <label for="pause-sensitivity">Mouse sensitivity <output id="pause-sensitivity-value" for="pause-sensitivity">1.00×</output></label>
+          <input id="pause-sensitivity" type="range" min="0.25" max="3" step="0.05" value="1" />
+          <label for="pause-volume">Master volume <output id="pause-volume-value" for="pause-volume">100%</output></label>
+          <input id="pause-volume" type="range" min="0" max="1" step="0.01" value="1" />
+        </fieldset>
+      </section>
+
+      <section id="death-screen" class="screen overlay hidden">
+        <p class="eyebrow">Signal lost // sector 01</p>
+        <h2>You Died</h2>
+        <p id="death-summary" class="tagline"></p>
+        <div class="menu">
+          <button id="retry-button" type="button">Retry</button>
+          <button id="death-title-button" type="button">Title</button>
+        </div>
+      </section>
+
+      <section id="victory-screen" class="screen overlay hidden">
+        <p class="eyebrow">Exit engaged // sector clear</p>
+        <h2>Victory</h2>
+        <p id="victory-summary" class="tagline"></p>
+        <div class="menu">
+          <button id="play-again-button" type="button">Play again</button>
+          <button id="victory-title-button" type="button">Title</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>

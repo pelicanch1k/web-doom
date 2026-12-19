@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+/dist/
+/coverage/
+.vite/
+.vite-temp/
+.cache/
+.npm/
+*.tsbuildinfo
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+/.npmrc
+
+# Local agent tools and session handoffs
+/.opencode/
+/.codex/
+/.agents/
+/docs/handoff-*.md
+
+# Editor settings and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Test and browser artifacts
+/playwright-report/
+/test-results/
+.nyc_output/
+
+# OS metadata and logs
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.log
